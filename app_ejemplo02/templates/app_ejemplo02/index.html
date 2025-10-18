@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Listado de Libros (CBV)</title>
+</head>
+<body>
+  <h1>Libros (CBV)</h1>
+  {% if libros %}
+    <ul>
+    {% for l in libros %}
+      <li>
+        <a href="{% url 'app_ejemplo02:detalle' l.pk %}">{{ l.titulo }}</a>
+        — {{ l.autor }}{% if l.anio %} ({{ l.anio }}){% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+  {% else %}
+    <p>No hay libros disponibles.</p>
+  {% endif %}
+</body>
+</html>
